@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>演讲版 · 文学如何计算</title>
+  <link rel="preconnect" href="https://chinese-fonts-cdn.deno.dev" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css"
+  />
+  <link rel="stylesheet" href="./style.css" />
+  <style>
+    /* 画笔覆盖层 */
+    .ink-canvas {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 5;
+    }
+    .presenter.pen-mode .ink-canvas { pointer-events: auto; cursor: crosshair; }
+    .presenter.pen-mode .presenter-img { cursor: crosshair; }
+
+    .pen-toolbar {
+      position: absolute;
+      right: 20px; top: 50%;
+      transform: translateY(-50%);
+      z-index: 6;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px 8px;
+      background: rgba(20, 24, 38, .78);
+      border: 1px solid rgba(255, 252, 240, .15);
+      border-radius: 12px;
+      backdrop-filter: blur(10px);
+    }
+    .presenter.pen-mode .pen-toolbar { display: flex; }
+    .pen-btn {
+      width: 36px; height: 36px;
+      border-radius: 8px;
+      background: transparent;
+      color: #e8e0c8;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-num);
+      font-size: 12px;
+      transition: background .15s, transform .1s;
+    }
+    .pen-btn:hover { background: rgba(255, 252, 240, .15); }
+    .pen-btn:active { transform: scale(.94); }
+    .pen-color {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: border-color .15s, transform .1s;
+      align-self: center;
+    }
+    .pen-color:hover { transform: scale(1.1); }
+    .pen-color.active { border-color: white; }
+    .pen-color.c-red    { background: #e74c3c; }
+    .pen-color.c-yellow { background: #f1c40f; }
+    .pen-color.c-white  { background: #ecf0f1; }
+    .pen-color.c-ink    { background: #1a2742; }
+    .pen-width {
+      align-self: center;
+      font-size: 11px;
+      color: #c8c0a8;
+      letter-spacing: 0.1em;
+      margin-top: 4px;
+    }
+    .pen-sep {
+      width: 24px; height: 1px;
+      background: rgba(255, 252, 240, .15);
+      margin: 2px auto;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <a href="./index.html" style="display:flex;flex-direction:column;line-height:1.1;">
+        <span class="brand-cn">文學如何計算</span>
+        <span class="brand-en">How to Compute Literature</span>
+      </a>
+    </div>
+    <div class="presenter-entry">
+      <a href="./index.html">← 返回博客</a>
+    </div>
+  </header>
+
+  <section id="presenter" class="presenter" aria-label="演讲视图">
+    <div class="presenter-stage" id="presenter-stage">
+      <img id="presenter-img" class="presenter-img" src="./images/ppt/slide-01.jpg" alt="Slide 1" />
+      <canvas id="ink-canvas" class="ink-canvas"></canvas>
+      <div class="presenter-caption">
+        <span id="presenter-title">—</span>
+        <span class="dot">·</span>
+        <span id="presenter-cur">1</span> / <span id="presenter-total">18</span>
+      </div>
+    </div>
+
+    <button class="presenter-arrow left"  id="prev-btn" aria-label="上一页">‹</button>
+    <button class="presenter-arrow right" id="next-btn" aria-label="下一页">›</button>
+
+    <div class="presenter-toolbar">
+      <button id="p-first" class="t-btn" title="首页">⏮</button>
+      <button id="p-prev"  class="t-btn" title="上一页 (←)">‹</button>
+      <span class="t-page"><b id="p-cur">1</b> / <span id="p-total">18</span></span>
+      <button id="p-next"  class="t-btn" title="下一页 (→ / 空格)">›</button>
+      <button id="p-last"  class="t-btn" title="末页">⏭</button>
+      <span class="t-sep"></span>
+      <button id="p-ti-zhi" class="t-btn ti-zhi" title="打开配套:文体秩序 (W)" hidden>📊 文体秩序</button>
+      <span class="t-sep"></span>
+      <button id="p-pen"   class="t-btn" title="鼠标批注 (B)">✎ 批注</button>
+      <button id="p-clear" class="t-btn" title="清除批注 (C)">🗑</button>
+      <button id="p-autoplay" class="t-btn" title="自动播放 (A)">▶</button>
+      <button id="p-fs"      class="t-btn" title="全屏 (F)">⛶</button>
+      <button id="p-exit"    class="t-btn exit" title="退出演讲 (Esc)">✕ 退出</button>
+    </div>
+
+    <!-- 画笔工具面板(右侧) -->
+    <div class="pen-toolbar" id="pen-toolbar">
+      <div class="pen-color c-red active"    data-color="#e74c3c" data-width="4" title="红"></div>
+      <div class="pen-color c-yellow"         data-color="#f1c40f" data-width="4" title="黄"></div>
+      <div class="pen-color c-white"          data-color="#ecf0f1" data-width="4" title="白"></div>
+      <div class="pen-color c-ink"            data-color="#1a2742" data-width="4" title="深蓝"></div>
+      <div class="pen-sep"></div>
+      <button class="pen-btn" data-width="2" title="细">·</button>
+      <button class="pen-btn" data-width="4" title="中">━</button>
+      <button class="pen-btn" data-width="8" title="粗">█</button>
+      <div class="pen-sep"></div>
+      <button class="pen-btn" id="pen-undo" title="撤销 (Z)">↶</button>
+      <button class="pen-btn" id="pen-clear" title="清空 (C)">⌫</button>
+    </div>
+
+    <div class="presenter-progress" aria-hidden="true">
+      <div id="presenter-bar" class="presenter-bar"></div>
+    </div>
+  </section>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="./slides-meta.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

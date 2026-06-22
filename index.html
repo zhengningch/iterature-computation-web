@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>文学如何计算</title>
+  <meta name="description" content="一场关于「文学 × 计算」的讲座 · 长文细读" />
+
+  <link rel="preconnect" href="https://chinese-fonts-cdn.deno.dev" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css"
+  />
+  <link rel="stylesheet" href="./style.css" />
+  <link rel="stylesheet" href="./blog.css" />
+</head>
+<body class="blog-body">
+  <header class="topbar topbar-blog">
+    <a href="./index.html" class="brand" style="text-decoration:none;">
+      <span class="brand-cn">文學如何計算</span>
+      <span class="brand-en">How to Compute Literature</span>
+    </a>
+    <div class="presenter-entry">
+      <a href="./slides.html">演讲版 🎤</a>
+    </div>
+  </header>
+
+  <!-- 文章 hero:只放图,不再叠标题 -->
+  <section class="post-hero">
+    <div class="post-hero-bg">
+      <img src="./images/ppt/slide-01.jpg" alt="" />
+      <div class="post-hero-shade"></div>
+    </div>
+  </section>
+
+  <div class="post-layout">
+    <!-- 侧栏目录(简化) -->
+    <aside class="post-toc" id="post-toc">
+      <p class="toc-h">目 录</p>
+      <ol>
+        <li><a href="#c1"><span>题记:祛魅与复魅</span></a></li>
+        <li><a href="#c2"><span>为何文学"可被"计算</span></a></li>
+        <li><a href="#c3"><span>方法范式:抽象与模型</span></a></li>
+        <li><a href="#c4"><span>对文本的抽象 · 词</span></a></li>
+        <li><a href="#c5"><span>对文本的抽象 · 语义</span></a></li>
+        <li><a href="#c6"><span>对文本的抽象 · 结构</span></a></li>
+        <li><a href="#c7"><span>对数据的解读</span></a></li>
+        <li><a href="#c8"><span>案例:红楼梦与古书体例</span></a></li>
+        <li><a href="#c9"><span>案例:词向量与深度学习</span></a></li>
+        <li><a href="#c10"><span>未来:祛魅与复魅之间</span></a></li>
+        <li><a href="#c11"><span>未来:人文研究者必须"入场"</span></a></li>
+      </ol>
+      <p class="toc-foot">
+        <a href="./slides.html" class="toc-cta">🎤 演讲版</a>
+        <a href="./ti-zhi-zhi-xu/visualize.html" class="toc-cta toc-cta-2">📊 文体秩序</a>
+      </p>
+    </aside>
+
+    <!-- 正文(连续文章) -->
+    <article class="post">
+      <!-- 第 1 章 -->
+      <section class="chapter" id="c1">
+        <h2>题记:祛魅与复魅</h2>
+        <p>讲座以两段题记开场,一段来自韦伯,一段来自冯至。它们为整场定下了张力。</p>
+        <blockquote class="quote">
+          <p>"原则上再也没有什么神秘莫测、无法计算的力量在起作用,人们可以通过计算掌握一切——这意味着为世界祛魅(disenchantment)。我们不像野蛮人那样需要借助魔法手段来控制神灵或祈求神灵,因为我们知道神秘力量并不存在。取而代之的是技术手段和计算,这才是智识化的核心。"</p>
+          <cite>—— 马克斯·韦伯《学术作为一种志业》</cite>
+        </blockquote>
+        <blockquote class="quote">
+          <p>"我们准备着,深深地领受 / 那些意想不到的奇迹 / 在漫长的岁月里忽然有 / 彗星的出现,狂风乍起"</p>
+          <cite>—— 冯至《十四行诗》</cite>
+        </blockquote>
+        <p>韦伯告诉我们,现代性的核心是"祛魅"——世界不再神秘,一切都可被计算;冯至却让我们相信,在漫长的岁月里,奇迹仍会<em>忽然降临</em>。<strong>这两段引文,正是整场讲座想要讨论的张力:计算让我们看穿文本,但诗却要我们重新发现"光晕"。</strong></p>
+      </section>
+
+      <!-- 第 2 章 -->
+      <section class="chapter" id="c2">
+        <h2>为何文学"可被"计算</h2>
+        <p>先回答"为何"。在两个意义上,文学"可被"计算。</p>
+        <div class="card-grid">
+          <div class="info-card">
+            <h3>必要</h3>
+            <ol>
+              <li>马克斯·韦伯:祛魅——现代知识要求一切可被说明。</li>
+              <li>信息论/物理学:熵减——在不确定性中提取秩序,这正是计算的本能。</li>
+            </ol>
+          </div>
+          <div class="info-card">
+            <h3>可行</h3>
+            <p>中国传统文论早就把"语言"放在了文学的中心:</p>
+            <ul>
+              <li>"羚羊挂角,无迹可求"——《沧浪诗话》</li>
+              <li>"言语者,文章关键,神明枢机。"</li>
+              <li>"观文者披文以入情"——《文心雕龙》</li>
+            </ul>
+            <p>葛兆光《汉字的魔方》说得更直接:"语言批评必须确立语言的中心地位。"</p>
+          </div>
+        </div>
+        <p class="aside">这种<em>把文学问题还原为语言问题</em>的做法,在 20 世纪的西方被概括为<strong>「语言学转向」</strong>——也为后来用计算方法处理文学,扫清了认识论上的障碍。</p>
+      </section>
+
+      <!-- 第 3 章 -->
+      <section class="chapter" id="c3">
+        <h2>方法范式:抽象与模型</h2>
+        <p>把文学交给计算,需要走两步:</p>
+        <ol class="big-list">
+          <li>
+            <b>1.</b>
+            <span>找到一种对"文本"<em class="hl">抽象</em>的方式 —— 即"要抽取什么"(从文本中提取出可计算的数据)。</span>
+          </li>
+          <li>
+            <b>2.</b>
+            <span>找到一种<em class="hl">模型</em>去描述这些抽象的数据 —— 即"要怎么解读"(用模型刻画、解释这些数据)。</span>
+          </li>
+        </ol>
+        <p>后面所有的具体方法,都落在这两步上。下面先看第一步的三类抽象。</p>
+      </section>
+
+      <!-- 第 4 章 -->
+      <section class="chapter" id="c4">
+        <h2>对文本的抽象 · 词</h2>
+        <p>最朴素的抽象是<strong>"抽词"</strong>。字频、词频、颜色词、语气词、虚词、代词、意象词汇——只要打上标签,文本就可以被转化为一张可被统计的"词袋"。</p>
+
+        <h3>古人常用字:一个行酒游戏里的诗学</h3>
+        <div class="case">
+          <div class="case-side">
+            <p>《<a class="paper-link" href="https://kns.cnki.net/kcms2/article/abstract?v=lcJiu7QxtGNCPwg3k-2davL1Y-tMrBgPUpf_4k38KiWI_t0riybdjIQ-83oH7LaTReB-3BdUf17il8WAQqpMw0HesFCGK_E9VYvfPC18sTBWSR75mIwKnIkuULYentL4TkOP3CjCc_kGoevfPq6RLZmtB8ic1jcaAjDLiekpPsepqDWnaGAeKA==&uniplatform=NZKPT&language=CHS" target="_blank" rel="noopener">文字游戏与汉字诗学——〈诗牌谱〉研究</a>》(收录于《中国古代文体形态研究》增补版)介绍了一种古人行酒游戏:</p>
+            <blockquote class="quote small">
+              "这六百字可能就是中国古代诗歌创作最低程度的常用字。"
+            </blockquote>
+            <p class="verify-h">统计验证</p>
+            <p>收集了一个含魏晋至清代、约 81 万首的诗歌文本库;通过统计诗歌库的字频,再把这个字频与《诗牌谱》两两对比,发现前 100 个最高频字中,《诗牌谱》含 86 字(<strong>86%</strong>)。</p>
+          </div>
+          <figure class="case-figure">
+            <img src="./images/ppt/slide-06.jpg" alt="古人常用字(字频)案例" />
+            <figcaption>《诗牌谱》原书扫描</figcaption>
+          </figure>
+        </div>
+
+        <h3>虚字密度:唐诗的历时演变</h3>
+        <blockquote class="quote">
+          <p>"唐诗近三百年间不同时段的虚字使用密度并不相同,且恰好呈现出初唐、盛唐、中唐、晚唐依次线性增长的动态过程。"</p>
+          <cite>—— <a class="paper-link" href="http://mp.weixin.qq.com/s?__biz=MzIyMDA3MTY4Mw==&mid=2650949366&idx=1&sn=20ef38c7b3e4e9e8d90f4fd379e3ce69&chksm=8df754f1b4eec37272077310e3d8f23c892fa7a692fa3ca1d1e561e198acc12610d26426fa81#rd" target="_blank" rel="noopener">程宁《唐诗语体的历时演变——以虚字使用密度为中心》</a>,《山东社会科学》2025 年第 11 期</cite>
+        </blockquote>
+        <p class="aside">-- 葛晓音 / 诗歌体式研究</p>
+      </section>
+
+      <!-- 第 5 章 -->
+      <section class="chapter" id="c5">
+        <h2>对文本的抽象 · 语义</h2>
+        <p>比"抽词"再深一层,是抽<em>语义</em>。词向量、相似句、相似句式,这些都是为了回答"<strong>两段话是不是在说同一件事</strong>"。</p>
+
+        <h3>互文与化用:苏诗、陆诗与全唐诗</h3>
+        <ul class="cite-list">
+          <li>
+            <cite><a class="paper-link" href="http://mp.weixin.qq.com/s?__biz=MzIyMDA3MTY4Mw==&mid=2650949364&idx=1&sn=8ab612dd68e9f90667ed48821d381ce4&chksm=8d308cfe07c0bdd24b21934fb108df9c38a3e41a8a2535e9f174c3bafaea299a273a6d630143#rd" target="_blank" rel="noopener">刘京臣《数字人文视域中的陆游诗歌渊源再探》</a>,《山东社会科学》2025 年第 11 期</cite>
+            <p>今以《文选》和《全唐诗》为研究对象,使用基于语义特征的相似度算法分析它们之间的互文关系,构建互文知识库,探讨以李杜为代表的唐代诗人在诗歌创作过程中引用前人诗句的具体表现。</p>
+          </li>
+          <li>
+            <cite><a class="paper-link" href="http://mp.weixin.qq.com/s?__biz=MzI5MjM1NzU0OA==&mid=2247490107&idx=1&sn=96505ee2e58a211fb7fdac9cb329fd7d&chksm=ed1439af07bb27487c309f430c810cff44f47723de317fba19ff83d470883e74b9db4851e042#rd" target="_blank" rel="noopener">张剑《论陆游对苏轼诗歌的学习及经验——兼谈人工智能时代的文学研究与写作》</a>,《北京大学学报(哲学社会科学版)》2026 年第 1 期</cite>
+            <p>利用人工智能,可以统计出近千处陆游诗歌引用和化用苏轼诗歌的例子,陆游堪称南宋学苏第一人。…今天借助更为强大的数据分析系统,将苏诗与陆诗全部予以比对,其中一联之中匹配度在 30% 以上的就有 <strong>1848 处</strong>。</p>
+          </li>
+          <li>
+            <cite><a class="paper-link" href="https://kns.cnki.net/kcms2/article/abstract?v=lcJiu7QxtGNLniZUlDUXi10En2X1PUeWH1HNybk6_bBV5eijnz94ZBf1o_6KGzUu2NrBjDB8I-SDkSA10KAMJMCTLj6mM33-XAL9N9l39VxeKn_7y5OKaCclDwazkypqCdyMkNjmYZOszcIGkZdmZlEKp-TNT6-hVNAi4c3U1i2qmfz-ivrzGg&uniplatform=NZKPT" target="_blank" rel="noopener">程宁《数字人文视域下〈文选〉与唐诗的互文空间》</a>,《清华大学学报(哲学社会科学版)》2023 年第 6 期</cite>
+          </li>
+        </ul>
+        <p class="aside">—— 宇文所安 / 早期诗歌的"语法" // <a class="paper-link" href="http://mp.weixin.qq.com/s?__biz=Mzk0NTM4MjUyOQ==&mid=2247496964&idx=2&sn=dd76dd3ad76e40e5b3ee8300d93cf53d&chksm=c27c14d3d02ef143587afed8105e20b4af65fce929a3db0bf547814b15281cbb7fe4911a6179#rd" target="_blank" rel="noopener">于溯《中古文献中的模块化书写》</a>// 吴承学《集句论》</p>
+      </section>
+
+      <!-- 第 6 章 — 嵌入 文体秩序 -->
+      <section class="chapter" id="c6">
+        <h2>对文本的抽象 · 结构</h2>
+        <p>比"语义"再深一层,是抽<em>结构</em>:文本来源、冠首/文体次序、批注/圈点。这些是文学研究里更"细颗粒度"的对象。</p>
+
+        <h3>文本来源:《牡丹亭》集句</h3>
+        <blockquote class="quote">
+          <p>"《牡丹亭》中的集唐诗,指向 <strong>128 位诗人 275 首作品</strong>。<em>考察这些诗句在明代通行的唐诗选本、丛刻中的收录情况,</em>可知汤显祖的唐诗阅读书籍。"</p>
+          <cite>—— <a class="paper-link" href="http://mp.weixin.qq.com/s?__biz=MzA5MzI1NDg3MA==&mid=2649647716&idx=1&sn=87d38897bc5168349e01ab04c2b62d94&chksm=89ee222f61d68e2077d176fca9ae6906ed3eb7791714ee870083ef4db73f60bbe01a719026a2#rd" target="_blank" rel="noopener">叶晔《〈牡丹亭〉集句与汤显祖的唐诗阅读——基于文本文献的阅读史研究》</a>,《文学评论》2019 年第 4 期</cite>
+        </blockquote>
+        <p>叶晔另一篇文章 <a class="paper-link" href="https://mp.weixin.qq.com/s/Zj7-dneB3uTNL2uClcks1A" target="_blank" rel="noopener">《文学史的"颗粒"与文献学的外围"三观"》</a>(《传统文化研究》2025 年第 2 期)继续推进,主张把文学史的"颗粒"做小、做细。</p>
+
+        <h3>圈点、批注:"小读书人"如何阅读</h3>
+        <div class="case">
+          <figure class="case-figure">
+            <img src="./images/ppt/slide-11.jpg" alt="圈点、批注" />
+            <figcaption>古籍圈点的人工标注 / 永州八记批注</figcaption>
+          </figure>
+          <div class="case-side">
+            <blockquote class="quote">
+              <p>"小读书人"如何阅读?</p>
+              <cite>—— <a class="paper-link" href="https://mp.weixin.qq.com/s/DjA7zi8YrAOCujrOXWfvrw" target="_blank" rel="noopener">吴承学《作为批评文体的"读法"》</a></cite>
+            </blockquote>
+            <p>文献足证,但是——批注本身是不是一种"批评"?计算能否把它读成结构化数据?</p>
+          </div>
+        </div>
+
+        <h3>文体秩序:别集类目录的统计分析</h3>
+        <p>讲座第 10 页的配套研究——对汉六朝至清代的别集类目录做了一次文体顺序的统计,可以看到不同朝代对"诗、文、赋、序"等文体的安排在缓慢地漂移。这部分内容作为独立子分支展开,包含箱线图、趋势图、各朝代文体排名榜和原始书目顺序浏览:</p>
+        <a class="cta-card" href="./ti-zhi-zhi-xu/visualize.html">
+          <div class="cta-card-body">
+            <span class="cta-card-tag">配套资源</span>
+            <h4>別集類目錄文體順序分析</h4>
+            <p>箱线图 · 趋势图 · 各朝代排名榜 · 原始书目顺序</p>
+          </div>
+          <span class="cta-card-arrow">→</span>
+        </a>
+      </section>
+
+      <!-- 第 7 章 -->
+      <section class="chapter" id="c7">
+        <h2>对数据的解读</h2>
+        <p>抽完数据,下一步是"解读"。三种主要路径:</p>
+        <div class="abc-list">
+          <div class="abc-item">
+            <span class="abc-mark">A</span>
+            <div>
+              <h3>单纯的加减统计</h3>
+              <p>字频词频、冠首分布的统计、"谁影响谁"的统计观察。</p>
+            </div>
+          </div>
+          <div class="abc-item">
+            <span class="abc-mark">B</span>
+            <div>
+              <h3>简单的统计模型</h3>
+              <p>假设检验?(陈大康的《红楼梦》研究)<br>
+              线性回归?(见上)<br>
+              特征相似度?<em class="hl">把文本抽象为数字序列,然后计算数字之间的相似性</em></p>
+            </div>
+          </div>
+          <div class="abc-item">
+            <span class="abc-mark">C</span>
+            <div>
+              <h3>深度学习模型</h3>
+              <p>特征工程 — 训练分类器</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 8 章 -->
+      <section class="chapter" id="c8">
+        <h2>案例:红楼梦与古书体例</h2>
+
+        <h3>假设检验:《红楼梦》后四十回</h3>
+        <div class="case">
+          <div class="case-side">
+            <p><a class="paper-link" href="http://mp.weixin.qq.com/s?__biz=MzAwODE3ODA0Mg==&mid=2247493080&idx=1&sn=51bebc65d7452c3e1e2f21209244dbb3&chksm=9a0d40387a66aacc19045d483917a87ea381ac84524d5f6ff837489fb2ad82e29da717c637b1#rd" target="_blank" rel="noopener">陈大康《统计与文学研究》</a>(《复旦学报(社会科学版)》2020 年第 5 期):</p>
+            <p>首先将全书分为 A(1-40 回)、B(41-80 回)、C(81-120 回)三组,保证各组篇幅相当,满足可比性要求。</p>
+            <p><em>对虚字的使用频率进行检验:</em>通过<em>检验方差</em>判断两组<em>数据是否属于同一分布</em>;文中提到对 47 个虚字的分布检验结果均显示,A、B 组属于同一分布,C 组与之存在<em>显著差异</em>,从概率统计层面<strong>拒绝了"后四十回为曹雪芹所作"的原假设</strong>。</p>
+            <p class="cite-mini"><a class="paper-link" href="http://mp.weixin.qq.com/s?__biz=MzAwODE3ODA0Mg==&mid=2247493080&idx=1&sn=51bebc65d7452c3e1e2f21209244dbb3&chksm=9a0d40387a66aacc19045d483917a87ea381ac84524d5f6ff837489fb2ad82e29da717c637b1#rd" target="_blank" rel="noopener">陈大康《统计与文学研究》</a>,《复旦学报(社会科学版)》2020 年第 5 期</p>
+          </div>
+          <figure class="case-figure">
+            <img src="./images/ppt/slide-13.jpg" alt="红楼梦虚字检验" />
+            <figcaption>表二十二 · 虚字每千字出现次数比较</figcaption>
+          </figure>
+        </div>
+
+        <h3>特征相似度:先秦两汉古书体例</h3>
+        <blockquote class="quote">
+          <p>本文运用计算风格学方法,设计了 <strong>16 项语言计量特征</strong>,通过语篇相似度计算和可视化分析来考察先秦两汉古书中的篇章关系。实验发现,<em>先秦两汉古书的作者类型与编纂方式可分为单一作者独立撰写、作者群体编纂、不同作者杂糅汇集三类</em>。</p>
+          <cite>—— <a class="paper-link" href="http://mp.weixin.qq.com/s?src=11&timestamp=1782097545&ver=6797&signature=oSgeNjMZNO1YM7R2ID-1ll7-La13ixQzRgsN3NU6TepdZkBTcl7eFZSnXViKiMYjkIqcLmArhfjwAh8tgdKN5SEjPsLp-hFbcY5ystPMfjKA*O16iXsm05ZDf2Hirx&new=1" target="_blank" rel="noopener">孟琢、胡韧奋《计算风格学视角下的先秦两汉古书体例与作者问题研究》</a>,《语言文字应用》2026 年第 1 期</cite>
+        </blockquote>
+        <figure class="full-figure">
+          <img src="./images/ppt/slide-14.jpg" alt="先秦两汉古书相似度" />
+          <figcaption>16 项语言计量特征 / 《墨子》文本差异度热图</figcaption>
+        </figure>
+      </section>
+
+      <!-- 第 9 章 -->
+      <section class="chapter" id="c9">
+        <h2>案例:词向量与深度学习</h2>
+
+        <h3>聚类:中古诗风嬗变</h3>
+        <ul class="step-list">
+          <li><b>特征工程</b><span>诗歌预训练模型,获取词向量</span></li>
+          <li><b>对比学习</b><span>拉开距离</span></li>
+          <li><b>验证、阐释</b><span>聚类发现建安-两晋群、南朝宋-齐诗群、南朝梁-陈诗群(验证);认识陶渊明、宫体诗等的位置(解决问题)</span></li>
+        </ul>
+        <p class="cite-mini">《基于 BERT 模型的中古诗风嬗变研究》</p>
+        <figure class="full-figure">
+          <img src="./images/ppt/slide-15.jpg" alt="BERT 聚类" />
+          <figcaption>模型架构 · 聚类散点图</figcaption>
+        </figure>
+
+        <h3>分类:唐宋诗风格判定</h3>
+        <ul class="step-list">
+          <li><b>特征工程</b><span>诗歌预训练模型,获取词向量</span></li>
+          <li><b>深度学习</b><span>分类器,区分唐宋诗</span></li>
+          <li><b>验证、阐释</b><span>在明代后七子、同光诗派等上测试,解决问题</span></li>
+        </ul>
+        <p class="cite-mini"><a class="paper-link" href="https://mp.weixin.qq.com/s/bVEh47QS-FQAe0KyuUCFVA" target="_blank" rel="noopener">王子尧、张建东《基于预训练模型的古典诗歌风格判定方法》</a>,《数字人文》2024 年第 3 期</p>
+        <figure class="full-figure">
+          <img src="./images/ppt/slide-16.jpg" alt="唐宋诗分类" />
+          <figcaption>Tokenization → BERT → 分类 · 诗人唐宋相似度对照</figcaption>
+        </figure>
+      </section>
+
+      <!-- 第 10 章 -->
+      <section class="chapter" id="c10">
+        <h2>未来:祛魅与复魅之间</h2>
+        <div class="prose-poem">
+          <div class="prose">
+            <p><em>计算是"祛魅":</em>把诗压缩成语言、压缩成数据—— 但这种压缩是<em>有损的</em>(诗 ≠ 语言的全部)。</p>
+            <p><em>而诗要带我们"复魅":</em>诗恰恰能带我们重新找回那道"光晕"(aura)。</p>
+            <p>语言是无力的,但它能牵引我们的想象力。</p>
+          </div>
+          <div class="poem">
+            <p>"岐王宅里寻常见,<br>崔九堂前几度闻。<br>正是江南好风景,<br>落花时节又逢君。"</p>
+            <cite>—— 杜甫《江南逢李龟年》</cite>
+          </div>
+        </div>
+        <p>这是讲座里最安静的一页。计算把一切摊平,诗却要在摊平之后,重新把那道光晕交还给我们。</p>
+      </section>
+
+      <!-- 第 11 章 -->
+      <section class="chapter" id="c11">
+        <h2>未来:人文研究者必须"入场"</h2>
+        <div class="long-prose">
+          <p>如果 AI 确实通过语言形式了解复杂语义,学会了更好的推理,且朝着更复杂的世界,更无法被简化的心智(包括情感)所前进,</p>
+          <p>那么,给世界留下一个怎样的 AI——<em>它能不能读懂文学,能不能理解暮秋时分诗人的身体感应,</em>这便是<em>新一代人文学者不可回避的责任和义务</em>。</p>
+          <p>在面对先辈们充满褶皱、立体复杂的文学遗产,其话语权不应该完全出让给机器,和机器的设计师。</p>
+          <p>既然 AI 确实拥有重塑我们未来知识结构的可能性,那么,<em>督促 AI 朝着更切实继承文学遗产,监测 AI 对文学的能力到了何处,是否有朝着"文学是人学"的理解方向进步,这些应该是(至少一部分)人文研究者需要致力于探索的志业</em>。</p>
+          <p>假使文学研究学术共同体以 AI 目前缺乏身体、情感、记忆、意识为由,一票否认其对文学的阐释力,漠不关心 AI 对文学研究的潜力,</p>
+          <p>那么我们行将看到的未来,更可能是那个<strong>不曾接触文学的世界驱逐文学</strong>,而不是相反。</p>
+        </div>
+        <p class="ending">—— 全文终 ——</p>
+        <p class="byline-end">中山大学中文系研一 · 郑陈锐</p>
+      </section>
+
+      <nav class="post-nav">
+        <a href="./slides.html" class="post-nav-link">演讲版 (16:9 全屏) →</a>
+        <a href="./ti-zhi-zhi-xu/visualize.html" class="post-nav-link">📊 文体秩序</a>
+      </nav>
+    </article>
+  </div>
+
+  <footer class="foot">
+    <p>由 PPTX 转换整理 · 风格:米黄 + 深蓝 + 楷体 + 霞鹜文楷</p>
+  </footer>
+
+  <script src="./blog.js"></script>
+</body>
+</html>
